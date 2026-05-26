@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Flow Diagrams – Shalimar Paints Ltd., Nashik</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --primary: #1a5276;
+    --primary-light: #2980b9;
+    --primary-dark: #0e2f47;
+    --accent: #1abc9c;
+    --accent-dark: #148f77;
+    --bg: #f0f4f8;
+    --card-bg: #ffffff;
+    --text: #1c2833;
+    --text-muted: #5d6d7e;
+    --border: #d5dde6;
+    --decision: #2471a3;
+    --process: #1a5276;
+    --io: #1f618d;
+    --terminal: #0e2f47;
+    --no-path: #e74c3c;
+    --yes-path: #27ae60;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 32px rgba(0,0,0,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .page-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: -80px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(26,188,156,0.12);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .logo-mark {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700; color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    flex-shrink: 0;
+  }
+  .header-title h1 {
+    font-size: 22px; font-weight: 700; letter-spacing: -0.3px;
+  }
+  .header-title p {
+    font-size: 13px; opacity: 0.75; margin-top: 2px;
+  }
+  .header-meta {
+    margin-top: 16px;
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .meta-item {
+    font-size: 12px; opacity: 0.8;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .dev-badge {
+    margin-top: 12px;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* Nav Tabs */
+  .tab-nav {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex; gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 14px 18px;
+    border: none; background: none;
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  .tab-icon {
+    width: 20px; height: 20px;
+    background: var(--bg);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--primary);
+  }
+  .tab-btn.active .tab-icon {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Main Content */
+  .main { padding: 32px; max-width: 1400px; margin: 0 auto; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Flow Card */
+  .flow-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .flow-card-header {
+    padding: 20px 28px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .flow-title {
+    font-size: 16px; font-weight: 600; color: var(--primary);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .flow-title-badge {
+    background: #e8f4fd; color: var(--primary-light);
+    border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 600;
+  }
+  .flow-body { padding: 32px 28px; overflow-x: auto; }
+
+  /* Flowchart SVG styles */
+  .fc-node-process rect { fill: var(--process); rx: 8; }
+  .fc-node-decision polygon { fill: var(--decision); }
+
+  /* Legend */
+  .legend {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    padding: 14px 28px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .legend-shape-rect {
+    width: 18px; height: 12px; border-radius: 3px; background: var(--primary);
+  }
+  .legend-shape-diamond {
+    width: 14px; height: 14px; background: var(--decision);
+    transform: rotate(45deg); border-radius: 2px;
+  }
+  .legend-shape-parallelogram {
+    width: 18px; height: 12px; background: var(--io);
+    transform: skewX(-15deg); border-radius: 2px;
+  }
+  .legend-shape-terminal {
+    width: 18px; height: 12px; border-radius: 6px; background: var(--terminal);
+  }
+  .legend-line-yes { width: 24px; height: 2px; background: var(--yes-path); border-radius: 1px; }
+  .legend-line-no { width: 24px; height: 2px; background: var(--no-path); border-radius: 1px; }
+
+  /* Overview grid */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .stat-value { font-size: 24px; font-weight: 700; color: var(--primary); }
+  .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* SVG flowchart common */
+  .flow-svg {
+    min-width: 700px;
+    width: 100%;
+    display: block;
+  }
+
+  /* Print */
+  @media print {
+    .tab-nav { display: none; }
+    .panel { display: block !important; page-break-before: always; }
+    .panel:first-child { page-break-before: auto; }
+  }
+
+  @media (max-width: 600px) {
+    .main { padding: 16px; }
+    .flow-body { padding: 16px; }
+    .page-header { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="header-top">
+    <div class="logo-mark">SP</div>
+    <div class="header-title">
+      <h1>Shalimar Paints Ltd. — Nashik</h1>
+      <p>Manufacturing Process Flow Diagrams &nbsp;|&nbsp; Production Department</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="meta-item"><div class="meta-dot"></div>SM – SandMill</div>
+    <div class="meta-item"><div class="meta-dot"></div>ATT – Attritor</div>
+    <div class="meta-item"><div class="meta-dot"></div>HSD – High Speed Disperser</div>
+    <div class="meta-item"><div class="meta-dot"></div>LM – LangMixture</div>
+    <div class="meta-item"><div class="meta-dot"></div>TSD – Triple Shaft Disperser</div>
+    <div class="meta-item"><div class="meta-dot"></div>BDM – Bead Mill</div>
+  </div>
+  <div class="dev-badge">
+    ✦ Developed by Prince Saroha &nbsp;·&nbsp; Ops. Intern
+  </div>
+</div>
+
+<!-- NAVIGATION TABS -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('overview')"><div class="tab-icon">⊞</div>Overview</button>
+  <button class="tab-btn" onclick="showTab('sm-lm')"><div class="tab-icon">1</div>SM → LM</button>
+  <button class="tab-btn" onclick="showTab('att-lm')"><div class="tab-icon">2</div>ATT → LM</button>
+  <button class="tab-btn" onclick="showTab('att-sm-lm')"><div class="tab-icon">3</div>ATT → SM → LM</button>
+  <button class="tab-btn" onclick="showTab('hsd-lm')"><div class="tab-icon">4</div>HSD → LM</button>
+  <button class="tab-btn" onclick="showTab('sm-lm-bdm')"><div class="tab-icon">5</div>SM → LM (BDM)</button>
+  <button class="tab-btn" onclick="showTab('hsd-tsd')"><div class="tab-icon">6</div>HSD → TSD</button>
+  <button class="tab-btn" onclick="showTab('tsd-lm')"><div class="tab-icon">7</div>TSD → LM</button>
+  <button class="tab-btn" onclick="showTab('lm')"><div class="tab-icon">8</div>LM Only</button>
+  <button class="tab-btn" onclick="showTab('sm-tsd')"><div class="tab-icon">9</div>SM → TSD</button>
+</nav>
+
+<div class="main">
+
+<!-- ===== OVERVIEW PANEL ===== -->
+<div id="panel-overview" class="panel active">
+  <div class="overview-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Process Flows</div>
+      <div class="stat-value">9</div>
+      <div class="stat-sub">Documented production routes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Equipment Types</div>
+      <div class="stat-value">5</div>
+      <div class="stat-sub">SM, ATT, HSD, TSD, LM/BDM</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">QC Checkpoints</div>
+      <div class="stat-value">2–3</div>
+      <div class="stat-sub">Per flow (fineness, parameters)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Final Stage</div>
+      <div class="stat-value">LM</div>
+      <div class="stat-sub">All flows converge to packaging</div>
+    </div>
+  </div>
+
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">
+        All Process Routes — Summary
+        <span class="flow-title-badge">Reference</span>
+      </div>
+    </div>
+    <div class="flow-body">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr style="background:#f0f4f8;">
+            <th style="padding:10px 14px;text-align:left;font-weight:600;color:var(--primary);border-bottom:2px solid var(--border);">Flow</th>
+            <th style="padding:10px 14px;text-align:left;font-weight:600;color:var(--primary);border-bottom:2px solid var(--border);">Route</th>
+            <th style="padding:10px 14px;text-align:left;font-weight:600;color:var(--primary);border-bottom:2px solid var(--border);">Grinding Equipment</th>
+            <th style="padding:10px 14px;text-align:left;font-weight:600;color:var(--primary);border-bottom:2px solid var(--border);">Key QC Step</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:500;">1</td>
+            <td style="padding:10px 14px;color:var(--primary-light);">SM → LM</td>
+            <td style="padding:10px 14px;">SandMill (Premix via HSD)</td>
+            <td style="padding:10px 14px;">Fineness check → Slurry check</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:#fafbfc;">
+            <td style="padding:10px 14px;font-weight:500;">2</td>
+            <td style="padding:10px 14px;color:var(--primary-light);">ATT → LM</td>
+            <td style="padding:10px 14px;">Attritor</td>
+            <td style="padding:10px 14px;">Grainsize → All parameters</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:500;">3</td>
+            <td style="padding:10px 14px;color:var(--primary-light);">ATT → SM → LM</td>
+            <td style="padding:10px 14px;">Attritor then SandMill</td>
+            <td style="padding:10px 14px;">Grainsize → Fineness → Parameters</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:#fafbfc;">
+            <td style="padding:10px 14px;font-weight:500;">4</td>
+            <td style="padding:10px 14px;color:var(--primary-light);">HSD → LM</td>
+            <td style="padding:10px 14px;">High Speed Disperser only</td>
+            <td style="padding:10px 14px;">Slurry check → All parameters</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:500;">5</td>
+            <td style="padding:10px 14px;color:var(--primary-light);">SM → LM (BDM)</td>
+            <td style="padding:10px 14px;">Bead Mill → SandMill</td>
+            <td style="padding:10px 14px;">Grainsize → All parameters</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:#fafbfc;">
+            <td style="padding:10px 14px;font-weight:500;">6</td>
+            <td style="padding:10px 14px;color:var(--primary-light);">HSD → TSD</td>
+            <td style="padding:10px 14px;">HSD + TSD (Dispersion)</td>
+            <td style="padding:10px 14px;">Jelly check → Batch adjustment</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:500;">7</td>
+            <td style="padding:10px 14px;color:var(--primary-light);">TSD → LM</td>
+            <td style="padding:10px 14px;">TSD (Jelly preparation)</td>
+            <td style="padding:10px 14px;">Parameters → Tinting (if reqd.)</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:#fafbfc;">
+            <td style="padding:10px 14px;font-weight:500;">8</td>
+            <td style="padding:10px 14px;color:var(--primary-light);">LM Only</td>
+            <td style="padding:10px 14px;">LangMixture (TSD inside)</td>
+            <td style="padding:10px 14px;">All parameters check</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 14px;font-weight:500;">9</td>
+            <td style="padding:10px 14px;color:var(--primary-light);">SM → TSD</td>
+            <td style="padding:10px 14px;">SM (Color part) + TSD</td>
+            <td style="padding:10px 14px;">Slurry → All parameters (×2)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLOW 1: SM → LM ===== -->
+<div id="panel-sm-lm" class="panel">
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">Process Flow: SM to LM <span class="flow-title-badge">SandMill → LangMixture</span></div>
+    </div>
+    <div class="flow-body">
+      <svg class="flow-svg" viewBox="0 0 1100 580" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah1" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#1a5276"/>
+          </marker>
+          <marker id="ah-no" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/>
+          </marker>
+          <marker id="ah-yes" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/>
+          </marker>
+        </defs>
+        <!-- Start -->
+        <rect x="30" y="20" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="90" y="47" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">Start</text>
+        <!-- Arrow -->
+        <line x1="90" y1="64" x2="90" y2="100" stroke="#1a5276" stroke-width="2" marker-end="url(#ah1)"/>
+        <!-- Charging Trolley (IO) -->
+        <polygon points="30,105 150,105 140,145 20,145" fill="#1f618d"/>
+        <text x="85" y="130" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Charging Trolley</text>
+        <line x1="85" y1="145" x2="85" y2="185" stroke="#1a5276" stroke-width="2" marker-end="url(#ah1)"/>
+        <!-- Premix HSD -->
+        <rect x="25" y="185" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="85" y="205" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Premix</text>
+        <text x="85" y="222" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(HSD)</text>
+        <line x1="85" y1="235" x2="85" y2="275" stroke="#1a5276" stroke-width="2" marker-end="url(#ah1)"/>
+        <!-- Decision: Slurry OK -->
+        <polygon points="85,275 155,315 85,355 15,315" fill="#2471a3"/>
+        <text x="85" y="310" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11" font-weight="500">Is Slurry</text>
+        <text x="85" y="325" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11" font-weight="500">OK?</text>
+        <!-- No path -->
+        <line x1="85" y1="355" x2="85" y2="430" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah-no)"/>
+        <text x="65" y="400" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="25" y="430" width="120" height="50" rx="8" fill="#922b21"/>
+        <text x="85" y="450" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Continue Mixing</text>
+        <text x="85" y="467" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(HSD)</text>
+        <!-- Yes → Grinding -->
+        <line x1="155" y1="315" x2="270" y2="315" stroke="#27ae60" stroke-width="2" marker-end="url(#ah-yes)"/>
+        <text x="210" y="308" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="270" y="290" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="335" y="310" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Grinding,</text>
+        <text x="335" y="326" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">Stabilization (SM)</text>
+        <!-- Arrow → Decision Fineness -->
+        <line x1="400" y1="315" x2="480" y2="315" stroke="#1a5276" stroke-width="2" marker-end="url(#ah1)"/>
+        <!-- Decision Fineness -->
+        <polygon points="540,275 620,315 540,355 460,315" fill="#2471a3"/>
+        <text x="540" y="310" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11" font-weight="500">Is Fineness</text>
+        <text x="540" y="325" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11" font-weight="500">Achieved?</text>
+        <!-- No → another pass -->
+        <line x1="540" y1="275" x2="540" y2="205" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah-no)"/>
+        <text x="555" y="245" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="475" y="150" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="540" y="170" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Another Pass</text>
+        <text x="540" y="187" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(SandMill)</text>
+        <!-- feedback loop -->
+        <path d="M475,175 Q430,175 430,315 L460,315" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <!-- Yes → Transfer to LM -->
+        <line x1="620" y1="315" x2="710" y2="315" stroke="#27ae60" stroke-width="2" marker-end="url(#ah-yes)"/>
+        <text x="663" y="308" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="710" y="290" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="775" y="310" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Transfer to LM</text>
+        <text x="775" y="326" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(Thinning)</text>
+        <!-- Arrow → QC -->
+        <line x1="840" y1="315" x2="880" y2="315" stroke="#1a5276" stroke-width="2" marker-end="url(#ah1)"/>
+        <!-- Decision QC params -->
+        <polygon points="940,275 1020,315 940,355 860,315" fill="#2471a3"/>
+        <text x="940" y="305" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">QC – All</text>
+        <text x="940" y="319" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">Params OK?</text>
+        <!-- No → Batch adj -->
+        <line x1="940" y1="275" x2="940" y2="205" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah-no)"/>
+        <text x="955" y="245" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="875" y="150" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="940" y="170" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Batch Adjustment</text>
+        <text x="940" y="187" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(LangMixture)</text>
+        <!-- feedback -->
+        <path d="M875,175 Q845,175 845,315 L860,315" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <!-- Yes → Packaging -->
+        <line x1="1020" y1="315" x2="1020" y2="430" stroke="#27ae60" stroke-width="2" marker-end="url(#ah-yes)"/>
+        <text x="1032" y="380" text-anchor="start" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="960" y="430" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="1025" y="460" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13" font-weight="500">Start Packaging</text>
+        <line x1="1090" y1="455" x2="1090" y2="455" stroke="#1a5276" stroke-width="2"/>
+        <!-- End -->
+        <line x1="1025" y1="480" x2="1025" y2="520" stroke="#1a5276" stroke-width="2" marker-end="url(#ah1)"/>
+        <rect x="965" y="520" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="1025" y="547" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">End</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-shape-terminal"></div>Start / End</div>
+      <div class="legend-item"><div class="legend-shape-parallelogram"></div>Input / Output</div>
+      <div class="legend-item"><div class="legend-shape-rect"></div>Process Step</div>
+      <div class="legend-item"><div class="legend-shape-diamond"></div>Decision / QC</div>
+      <div class="legend-item"><div class="legend-line-yes"></div>Yes path</div>
+      <div class="legend-item"><div class="legend-line-no"></div>No path</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLOW 2: ATT → LM ===== -->
+<div id="panel-att-lm" class="panel">
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">Process Flow: Attritor to LM <span class="flow-title-badge">ATT → LangMixture</span></div>
+    </div>
+    <div class="flow-body">
+      <svg class="flow-svg" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1a5276"/></marker>
+          <marker id="ah2n" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/></marker>
+          <marker id="ah2y" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/></marker>
+        </defs>
+        <rect x="30" y="20" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="90" y="47" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">Start</text>
+        <line x1="90" y1="64" x2="90" y2="100" stroke="#1a5276" stroke-width="2" marker-end="url(#ah2)"/>
+        <polygon points="30,105 150,105 140,145 20,145" fill="#1f618d"/>
+        <text x="85" y="130" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Attritor Charging</text>
+        <line x1="85" y1="145" x2="85" y2="185" stroke="#1a5276" stroke-width="2" marker-end="url(#ah2)"/>
+        <rect x="25" y="185" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="85" y="205" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Grinding,</text>
+        <text x="85" y="222" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">Stabilization (ATT)</text>
+        <line x1="85" y1="235" x2="85" y2="275" stroke="#1a5276" stroke-width="2" marker-end="url(#ah2)"/>
+        <polygon points="85,275 165,320 85,365 5,320" fill="#2471a3"/>
+        <text x="85" y="313" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11" font-weight="500">QC – Grainsize</text>
+        <text x="85" y="330" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11" font-weight="500">OK?</text>
+        <line x1="85" y1="365" x2="85" y2="430" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah2n)"/>
+        <text x="65" y="402" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="25" y="430" width="120" height="50" rx="8" fill="#922b21"/>
+        <text x="85" y="450" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Continue Grinding</text>
+        <text x="85" y="467" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(ATT)</text>
+        <line x1="165" y1="320" x2="280" y2="320" stroke="#27ae60" stroke-width="2" marker-end="url(#ah2y)"/>
+        <text x="220" y="313" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="280" y="295" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="345" y="315" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Transfer to LM</text>
+        <text x="345" y="332" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(Thinning)</text>
+        <line x1="410" y1="320" x2="480" y2="320" stroke="#1a5276" stroke-width="2" marker-end="url(#ah2)"/>
+        <polygon points="545,278 630,320 545,362 460,320" fill="#2471a3"/>
+        <text x="545" y="310" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">QC – All</text>
+        <text x="545" y="326" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">Params OK?</text>
+        <line x1="545" y1="278" x2="545" y2="210" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah2n)"/>
+        <text x="558" y="248" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="480" y="155" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="545" y="175" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Batch Adjustment</text>
+        <text x="545" y="192" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(LangMixture)</text>
+        <path d="M480,180 Q450,180 450,320 L460,320" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <line x1="630" y1="320" x2="700" y2="320" stroke="#27ae60" stroke-width="2" marker-end="url(#ah2y)"/>
+        <text x="663" y="313" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="700" y="295" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="765" y="325" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13" font-weight="500">Start Packaging</text>
+        <line x1="765" y1="345" x2="765" y2="395" stroke="#1a5276" stroke-width="2" marker-end="url(#ah2)"/>
+        <rect x="705" y="395" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="765" y="422" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">End</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-shape-terminal"></div>Start / End</div>
+      <div class="legend-item"><div class="legend-shape-parallelogram"></div>Input / Output</div>
+      <div class="legend-item"><div class="legend-shape-rect"></div>Process Step</div>
+      <div class="legend-item"><div class="legend-shape-diamond"></div>Decision / QC</div>
+      <div class="legend-item"><div class="legend-line-yes"></div>Yes path</div>
+      <div class="legend-item"><div class="legend-line-no"></div>No path</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLOW 3: ATT → SM → LM ===== -->
+<div id="panel-att-sm-lm" class="panel">
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">Process Flow: ATT → SM → LM <span class="flow-title-badge">Attritor → SandMill → LangMixture</span></div>
+    </div>
+    <div class="flow-body">
+      <svg class="flow-svg" viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah3" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1a5276"/></marker>
+          <marker id="ah3n" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/></marker>
+          <marker id="ah3y" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/></marker>
+        </defs>
+        <rect x="30" y="20" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="90" y="47" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">Start</text>
+        <line x1="90" y1="64" x2="90" y2="100" stroke="#1a5276" stroke-width="2" marker-end="url(#ah3)"/>
+        <polygon points="30,105 150,105 140,145 20,145" fill="#1f618d"/>
+        <text x="85" y="130" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Charging (ATT)</text>
+        <line x1="85" y1="145" x2="85" y2="185" stroke="#1a5276" stroke-width="2" marker-end="url(#ah3)"/>
+        <rect x="25" y="185" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="85" y="210" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12" font-weight="500">Grinding (ATT)</text>
+        <line x1="85" y1="235" x2="85" y2="275" stroke="#1a5276" stroke-width="2" marker-end="url(#ah3)"/>
+        <polygon points="85,275 165,320 85,365 5,320" fill="#2471a3"/>
+        <text x="85" y="313" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">QC – Grainsize</text>
+        <text x="85" y="328" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">OK?</text>
+        <line x1="85" y1="365" x2="85" y2="430" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah3n)"/>
+        <text x="65" y="402" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="25" y="430" width="120" height="50" rx="8" fill="#922b21"/>
+        <text x="85" y="450" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Continue Grinding</text>
+        <text x="85" y="467" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(ATT)</text>
+        <!-- Yes -> Transfer to SM -->
+        <line x1="165" y1="320" x2="250" y2="320" stroke="#27ae60" stroke-width="2" marker-end="url(#ah3y)"/>
+        <text x="205" y="313" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="250" y="295" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="310" y="325" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Transfer to SM</text>
+        <line x1="370" y1="320" x2="420" y2="320" stroke="#1a5276" stroke-width="2" marker-end="url(#ah3)"/>
+        <!-- Grinding SM -->
+        <rect x="420" y="295" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="480" y="315" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Grinding</text>
+        <text x="480" y="332" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(SandMill)</text>
+        <line x1="540" y1="320" x2="600" y2="320" stroke="#1a5276" stroke-width="2" marker-end="url(#ah3)"/>
+        <!-- Decision: Fineness -->
+        <polygon points="660,278 740,320 660,362 580,320" fill="#2471a3"/>
+        <text x="660" y="313" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Is Fineness</text>
+        <text x="660" y="328" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Achieved?</text>
+        <line x1="660" y1="278" x2="660" y2="210" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah3n)"/>
+        <text x="673" y="248" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="595" y="155" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="660" y="175" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Another Pass</text>
+        <text x="660" y="192" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(SandMill)</text>
+        <path d="M595,180 Q565,180 565,320 L580,320" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <!-- Yes → Transfer to LM -->
+        <line x1="740" y1="320" x2="820" y2="320" stroke="#27ae60" stroke-width="2" marker-end="url(#ah3y)"/>
+        <text x="778" y="313" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="820" y="295" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="885" y="315" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Transfer to LM</text>
+        <text x="885" y="332" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(Stabilize, Thin)</text>
+        <line x1="950" y1="320" x2="1000" y2="320" stroke="#1a5276" stroke-width="2" marker-end="url(#ah3)"/>
+        <!-- QC all params -->
+        <polygon points="1060,278 1145,320 1060,362 975,320" fill="#2471a3"/>
+        <text x="1060" y="310" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">QC – All</text>
+        <text x="1060" y="325" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">Params OK?</text>
+        <line x1="1060" y1="278" x2="1060" y2="210" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah3n)"/>
+        <text x="1073" y="248" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="995" y="155" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="1060" y="175" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Batch Adjustment</text>
+        <text x="1060" y="192" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(LangMixture)</text>
+        <path d="M995,180 Q965,180 965,320 L975,320" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <line x1="1145" y1="320" x2="1145" y2="430" stroke="#27ae60" stroke-width="2" marker-end="url(#ah3y)"/>
+        <text x="1157" y="380" text-anchor="start" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="1085" y="430" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="1150" y="460" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13">Start Packaging</text>
+        <line x1="1150" y1="480" x2="1150" y2="520" stroke="#1a5276" stroke-width="2" marker-end="url(#ah3)"/>
+        <rect x="1090" y="520" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="1150" y="547" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">End</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-shape-terminal"></div>Start / End</div>
+      <div class="legend-item"><div class="legend-shape-parallelogram"></div>Input / Output</div>
+      <div class="legend-item"><div class="legend-shape-rect"></div>Process Step</div>
+      <div class="legend-item"><div class="legend-shape-diamond"></div>Decision / QC</div>
+      <div class="legend-item"><div class="legend-line-yes"></div>Yes path</div>
+      <div class="legend-item"><div class="legend-line-no"></div>No path</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLOW 4: HSD → LM ===== -->
+<div id="panel-hsd-lm" class="panel">
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">Process Flow: HSD to LM <span class="flow-title-badge">High Speed Disperser → LangMixture</span></div>
+    </div>
+    <div class="flow-body">
+      <svg class="flow-svg" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah4" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1a5276"/></marker>
+          <marker id="ah4n" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/></marker>
+          <marker id="ah4y" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/></marker>
+        </defs>
+        <rect x="30" y="20" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="90" y="47" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">Start</text>
+        <line x1="90" y1="64" x2="90" y2="100" stroke="#1a5276" stroke-width="2" marker-end="url(#ah4)"/>
+        <polygon points="30,105 150,105 140,145 20,145" fill="#1f618d"/>
+        <text x="85" y="130" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Charging Trolley</text>
+        <line x1="85" y1="145" x2="85" y2="200" stroke="#1a5276" stroke-width="2" marker-end="url(#ah4)"/>
+        <polygon points="85,200 165,250 85,300 5,250" fill="#2471a3"/>
+        <text x="85" y="244" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">QC – Slurry</text>
+        <text x="85" y="260" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">OK?</text>
+        <line x1="85" y1="300" x2="85" y2="370" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah4n)"/>
+        <text x="65" y="340" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="25" y="370" width="120" height="50" rx="8" fill="#922b21"/>
+        <text x="85" y="390" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Continue Mixing</text>
+        <text x="85" y="407" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(HSD)</text>
+        <line x1="165" y1="250" x2="280" y2="250" stroke="#27ae60" stroke-width="2" marker-end="url(#ah4y)"/>
+        <text x="220" y="243" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="280" y="225" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="345" y="245" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Transfer to LM</text>
+        <text x="345" y="262" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(LangMixture)</text>
+        <line x1="410" y1="250" x2="470" y2="250" stroke="#1a5276" stroke-width="2" marker-end="url(#ah4)"/>
+        <polygon points="540,208 625,250 540,292 455,250" fill="#2471a3"/>
+        <text x="540" y="244" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">QC – All</text>
+        <text x="540" y="259" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">Params OK?</text>
+        <line x1="540" y1="208" x2="540" y2="140" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah4n)"/>
+        <text x="553" y="178" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="475" y="85" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="540" y="105" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Batch Adjustment</text>
+        <text x="540" y="122" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(LangMixture)</text>
+        <path d="M475,110 Q445,110 445,250 L455,250" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <line x1="625" y1="250" x2="700" y2="250" stroke="#27ae60" stroke-width="2" marker-end="url(#ah4y)"/>
+        <text x="660" y="243" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="700" y="225" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="765" y="255" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13">Start Packaging</text>
+        <line x1="765" y1="275" x2="765" y2="330" stroke="#1a5276" stroke-width="2" marker-end="url(#ah4)"/>
+        <rect x="705" y="330" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="765" y="357" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">End</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-shape-terminal"></div>Start / End</div>
+      <div class="legend-item"><div class="legend-shape-parallelogram"></div>Input / Output</div>
+      <div class="legend-item"><div class="legend-shape-rect"></div>Process Step</div>
+      <div class="legend-item"><div class="legend-shape-diamond"></div>Decision / QC</div>
+      <div class="legend-item"><div class="legend-line-yes"></div>Yes path</div>
+      <div class="legend-item"><div class="legend-line-no"></div>No path</div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOWS 5–9: Placeholder cards with key info -->
+<div id="panel-sm-lm-bdm" class="panel">
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">Process Flow: SM to LM (BDM) <span class="flow-title-badge">Bead Mill → SandMill → LangMixture</span></div>
+    </div>
+    <div class="flow-body">
+      <svg class="flow-svg" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah5" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1a5276"/></marker>
+          <marker id="ah5n" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/></marker>
+          <marker id="ah5y" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/></marker>
+        </defs>
+        <rect x="30" y="20" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="90" y="47" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">Start</text>
+        <line x1="90" y1="64" x2="90" y2="100" stroke="#1a5276" stroke-width="2" marker-end="url(#ah5)"/>
+        <polygon points="30,105 150,105 140,145 20,145" fill="#1f618d"/>
+        <text x="85" y="130" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Charging (BDM)</text>
+        <line x1="85" y1="145" x2="85" y2="185" stroke="#1a5276" stroke-width="2" marker-end="url(#ah5)"/>
+        <rect x="25" y="185" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="85" y="215" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Grinding (BDM)</text>
+        <line x1="85" y1="235" x2="85" y2="275" stroke="#1a5276" stroke-width="2" marker-end="url(#ah5)"/>
+        <polygon points="85,275 165,320 85,365 5,320" fill="#2471a3"/>
+        <text x="85" y="313" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">QC – Grainsize</text>
+        <text x="85" y="328" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">OK?</text>
+        <line x1="85" y1="365" x2="85" y2="430" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah5n)"/>
+        <text x="65" y="402" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="25" y="430" width="120" height="50" rx="8" fill="#922b21"/>
+        <text x="85" y="450" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Continue Grinding</text>
+        <text x="85" y="467" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(ATT)</text>
+        <line x1="165" y1="320" x2="270" y2="320" stroke="#27ae60" stroke-width="2" marker-end="url(#ah5y)"/>
+        <text x="215" y="313" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="270" y="295" width="140" height="50" rx="8" fill="#1a5276"/>
+        <text x="340" y="315" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Transfer to LM</text>
+        <text x="340" y="332" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(Stabilize, Thin)</text>
+        <line x1="410" y1="320" x2="480" y2="320" stroke="#1a5276" stroke-width="2" marker-end="url(#ah5)"/>
+        <polygon points="548,278 630,320 548,362 466,320" fill="#2471a3"/>
+        <text x="548" y="312" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">QC – All</text>
+        <text x="548" y="327" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">Params OK?</text>
+        <line x1="548" y1="278" x2="548" y2="210" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah5n)"/>
+        <text x="560" y="248" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="483" y="155" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="548" y="175" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Batch Adjustment</text>
+        <text x="548" y="192" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(LangMixture)</text>
+        <path d="M483,180 Q453,180 453,320 L466,320" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <line x1="630" y1="320" x2="710" y2="320" stroke="#27ae60" stroke-width="2" marker-end="url(#ah5y)"/>
+        <text x="668" y="313" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="710" y="295" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="775" y="325" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13">Start Packaging</text>
+        <line x1="775" y1="345" x2="775" y2="395" stroke="#1a5276" stroke-width="2" marker-end="url(#ah5)"/>
+        <rect x="715" y="395" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="775" y="422" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">End</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-shape-terminal"></div>Start / End</div>
+      <div class="legend-item"><div class="legend-shape-rect"></div>Process Step</div>
+      <div class="legend-item"><div class="legend-shape-diamond"></div>Decision / QC</div>
+      <div class="legend-item"><div class="legend-line-yes"></div>Yes</div>
+      <div class="legend-item"><div class="legend-line-no"></div>No</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-hsd-tsd" class="panel">
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">Process Flow: HSD to TSD <span class="flow-title-badge">High Speed Disperser → Triple Shaft Disperser</span></div>
+    </div>
+    <div class="flow-body">
+      <svg class="flow-svg" viewBox="0 0 1100 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah6" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1a5276"/></marker>
+          <marker id="ah6n" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/></marker>
+          <marker id="ah6y" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/></marker>
+        </defs>
+        <rect x="30" y="20" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="90" y="47" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">Start</text>
+        <line x1="90" y1="64" x2="90" y2="100" stroke="#1a5276" stroke-width="2" marker-end="url(#ah6)"/>
+        <polygon points="30,105 150,105 140,145 20,145" fill="#1f618d"/>
+        <text x="85" y="130" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Charging (Trolley)</text>
+        <line x1="85" y1="145" x2="85" y2="185" stroke="#1a5276" stroke-width="2" marker-end="url(#ah6)"/>
+        <rect x="25" y="185" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="85" y="205" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Jelly Preparation</text>
+        <text x="85" y="222" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(HSD)</text>
+        <line x1="85" y1="235" x2="85" y2="275" stroke="#1a5276" stroke-width="2" marker-end="url(#ah6)"/>
+        <polygon points="85,275 165,320 85,365 5,320" fill="#2471a3"/>
+        <text x="85" y="313" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">QC – Jelly</text>
+        <text x="85" y="328" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">OK?</text>
+        <line x1="85" y1="365" x2="85" y2="430" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah6n)"/>
+        <text x="65" y="402" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="25" y="430" width="120" height="50" rx="8" fill="#922b21"/>
+        <text x="85" y="450" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Continue Mixing</text>
+        <text x="85" y="467" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(HSD)</text>
+        <line x1="165" y1="320" x2="265" y2="320" stroke="#27ae60" stroke-width="2" marker-end="url(#ah6y)"/>
+        <text x="213" y="313" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="265" y="295" width="140" height="50" rx="8" fill="#1a5276"/>
+        <text x="335" y="313" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Transfer to TSD</text>
+        <text x="335" y="330" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(Dispersion, Stab.)</text>
+        <line x1="405" y1="320" x2="470" y2="320" stroke="#1a5276" stroke-width="2" marker-end="url(#ah6)"/>
+        <rect x="470" y="295" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="535" y="315" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Batch Adjustment</text>
+        <text x="535" y="332" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(TSD)</text>
+        <line x1="600" y1="320" x2="660" y2="320" stroke="#1a5276" stroke-width="2" marker-end="url(#ah6)"/>
+        <polygon points="725,278 810,320 725,362 640,320" fill="#2471a3"/>
+        <text x="725" y="312" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">QC – All</text>
+        <text x="725" y="326" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">Params OK?</text>
+        <line x1="725" y1="278" x2="725" y2="210" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah6n)"/>
+        <text x="738" y="248" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="660" y="155" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="725" y="175" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Batch Adjustment</text>
+        <text x="725" y="192" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">Again (TSD)</text>
+        <path d="M660,180 Q630,180 630,320 L640,320" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <line x1="810" y1="320" x2="870" y2="320" stroke="#27ae60" stroke-width="2" marker-end="url(#ah6y)"/>
+        <text x="838" y="313" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="870" y="295" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="935" y="315" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Transfer to LM</text>
+        <line x1="1000" y1="320" x2="1000" y2="430" stroke="#1a5276" stroke-width="2" marker-end="url(#ah6)"/>
+        <rect x="940" y="430" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="1005" y="460" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13">Start Packaging</text>
+        <line x1="1005" y1="480" x2="1005" y2="520" stroke="#1a5276" stroke-width="2" marker-end="url(#ah6)"/>
+        <rect x="945" y="520" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="1005" y="547" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">End</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-shape-terminal"></div>Start / End</div>
+      <div class="legend-item"><div class="legend-shape-rect"></div>Process Step</div>
+      <div class="legend-item"><div class="legend-shape-diamond"></div>Decision / QC</div>
+      <div class="legend-item"><div class="legend-line-yes"></div>Yes</div>
+      <div class="legend-item"><div class="legend-line-no"></div>No</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-tsd-lm" class="panel">
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">Process Flow: TSD to LM <span class="flow-title-badge">Triple Shaft Disperser → LangMixture</span></div>
+    </div>
+    <div class="flow-body">
+      <svg class="flow-svg" viewBox="0 0 1050 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah7" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1a5276"/></marker>
+          <marker id="ah7n" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/></marker>
+          <marker id="ah7y" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/></marker>
+        </defs>
+        <rect x="30" y="20" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="90" y="47" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">Start</text>
+        <line x1="90" y1="64" x2="90" y2="100" stroke="#1a5276" stroke-width="2" marker-end="url(#ah7)"/>
+        <polygon points="30,105 150,105 140,145 20,145" fill="#1f618d"/>
+        <text x="85" y="130" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">TSD Charging</text>
+        <line x1="85" y1="145" x2="85" y2="185" stroke="#1a5276" stroke-width="2" marker-end="url(#ah7)"/>
+        <rect x="25" y="185" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="85" y="205" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Jelly Preparation</text>
+        <text x="85" y="222" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(TSD)</text>
+        <line x1="85" y1="235" x2="85" y2="275" stroke="#1a5276" stroke-width="2" marker-end="url(#ah7)"/>
+        <rect x="25" y="275" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="85" y="295" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Dispersion,</text>
+        <text x="85" y="312" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">Stabilization (TSD)</text>
+        <line x1="85" y1="325" x2="85" y2="365" stroke="#1a5276" stroke-width="2" marker-end="url(#ah7)"/>
+        <polygon points="85,365 175,415 85,465 -5,415" fill="#2471a3"/>
+        <text x="85" y="408" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">QC – All Params</text>
+        <text x="85" y="424" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">OK?</text>
+        <line x1="85" y1="465" x2="85" y2="515" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah7n)"/>
+        <text x="65" y="495" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="25" y="515" width="120" height="40" rx="8" fill="#922b21"/>
+        <text x="85" y="539" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Continue Grinding</text>
+        <line x1="175" y1="415" x2="290" y2="415" stroke="#27ae60" stroke-width="2" marker-end="url(#ah7y)"/>
+        <text x="230" y="408" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="290" y="390" width="140" height="50" rx="8" fill="#1a5276"/>
+        <text x="360" y="410" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Transfer to LM</text>
+        <text x="360" y="427" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(Thinning, Adj.)</text>
+        <line x1="430" y1="415" x2="510" y2="415" stroke="#1a5276" stroke-width="2" marker-end="url(#ah7)"/>
+        <rect x="510" y="390" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="575" y="410" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Tinting (If Reqd.)</text>
+        <text x="575" y="427" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(LM)</text>
+        <line x1="640" y1="415" x2="700" y2="415" stroke="#1a5276" stroke-width="2" marker-end="url(#ah7)"/>
+        <polygon points="765,373 850,415 765,457 680,415" fill="#2471a3"/>
+        <text x="765" y="408" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">QC – All</text>
+        <text x="765" y="423" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">Params OK?</text>
+        <line x1="765" y1="373" x2="765" y2="305" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah7n)"/>
+        <text x="778" y="343" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="700" y="250" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="765" y="270" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Adjustment (LM)</text>
+        <path d="M700,275 Q665,275 665,415 L680,415" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <line x1="850" y1="415" x2="920" y2="415" stroke="#27ae60" stroke-width="2" marker-end="url(#ah7y)"/>
+        <text x="883" y="408" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="920" y="390" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="980" y="420" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13">Start Packaging</text>
+        <line x1="980" y1="440" x2="980" y2="490" stroke="#1a5276" stroke-width="2" marker-end="url(#ah7)"/>
+        <rect x="920" y="490" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="980" y="517" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">End</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-shape-terminal"></div>Start / End</div>
+      <div class="legend-item"><div class="legend-shape-rect"></div>Process Step</div>
+      <div class="legend-item"><div class="legend-shape-diamond"></div>Decision / QC</div>
+      <div class="legend-item"><div class="legend-line-yes"></div>Yes</div>
+      <div class="legend-item"><div class="legend-line-no"></div>No</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-lm" class="panel">
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">Process Flow: LM Only <span class="flow-title-badge">LangMixture — Standalone</span></div>
+    </div>
+    <div class="flow-body">
+      <svg class="flow-svg" viewBox="0 0 500 580" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah8" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1a5276"/></marker>
+          <marker id="ah8n" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/></marker>
+          <marker id="ah8y" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/></marker>
+        </defs>
+        <rect x="150" y="20" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="210" y="47" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">Start</text>
+        <line x1="210" y1="64" x2="210" y2="100" stroke="#1a5276" stroke-width="2" marker-end="url(#ah8)"/>
+        <polygon points="150,105 270,105 260,145 140,145" fill="#1f618d"/>
+        <text x="205" y="130" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">LM Charging</text>
+        <line x1="205" y1="145" x2="205" y2="185" stroke="#1a5276" stroke-width="2" marker-end="url(#ah8)"/>
+        <rect x="145" y="185" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="210" y="205" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Dispersion,</text>
+        <text x="210" y="222" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">Stabilization (TSD)</text>
+        <line x1="210" y1="235" x2="210" y2="275" stroke="#1a5276" stroke-width="2" marker-end="url(#ah8)"/>
+        <rect x="145" y="275" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="210" y="295" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Adjustment, Tinting,</text>
+        <text x="210" y="312" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">Straining (TSD)</text>
+        <line x1="210" y1="325" x2="210" y2="365" stroke="#1a5276" stroke-width="2" marker-end="url(#ah8)"/>
+        <polygon points="210,365 300,410 210,455 120,410" fill="#2471a3"/>
+        <text x="210" y="403" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">QC – All Params</text>
+        <text x="210" y="419" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">OK?</text>
+        <line x1="210" y1="455" x2="210" y2="510" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah8n)"/>
+        <text x="190" y="487" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="150" y="510" width="120" height="40" rx="8" fill="#922b21"/>
+        <text x="210" y="534" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Adjustment (LM)</text>
+        <line x1="300" y1="410" x2="360" y2="410" stroke="#27ae60" stroke-width="2" marker-end="url(#ah8y)"/>
+        <text x="328" y="403" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="360" y="385" width="120" height="50" rx="8" fill="#1a5276"/>
+        <text x="420" y="415" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13">Start Packaging</text>
+        <line x1="420" y1="435" x2="420" y2="490" stroke="#1a5276" stroke-width="2" marker-end="url(#ah8)"/>
+        <rect x="360" y="490" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="420" y="517" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">End</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-shape-terminal"></div>Start / End</div>
+      <div class="legend-item"><div class="legend-shape-rect"></div>Process Step</div>
+      <div class="legend-item"><div class="legend-shape-diamond"></div>Decision / QC</div>
+      <div class="legend-item"><div class="legend-line-yes"></div>Yes</div>
+      <div class="legend-item"><div class="legend-line-no"></div>No</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-sm-tsd" class="panel">
+  <div class="flow-card">
+    <div class="flow-card-header">
+      <div class="flow-title">Process Flow: SM to TSD <span class="flow-title-badge">SandMill (Color Part) → TSD</span></div>
+    </div>
+    <div class="flow-body">
+      <svg class="flow-svg" viewBox="0 0 1100 700" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah9" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1a5276"/></marker>
+          <marker id="ah9n" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/></marker>
+          <marker id="ah9y" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/></marker>
+        </defs>
+        <!-- COLOR PART label -->
+        <rect x="10" y="10" width="260" height="440" rx="12" fill="none" stroke="#2471a3" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <text x="130" y="30" text-anchor="middle" fill="#2471a3" font-family="Inter,sans-serif" font-size="12" font-weight="600">COLOR PART</text>
+        <!-- Left: TSD branch -->
+        <rect x="30" y="50" width="100" height="40" rx="22" fill="#0e2f47"/>
+        <text x="80" y="74" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13" font-weight="600">Start</text>
+        <line x1="80" y1="90" x2="80" y2="120" stroke="#1a5276" stroke-width="2" marker-end="url(#ah9)"/>
+        <polygon points="28,125 148,125 138,160 18,160" fill="#1f618d"/>
+        <text x="80" y="146" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Charging (TSD)</text>
+        <line x1="80" y1="160" x2="80" y2="195" stroke="#1a5276" stroke-width="2" marker-end="url(#ah9)"/>
+        <rect x="28" y="195" width="108" height="45" rx="8" fill="#1a5276"/>
+        <text x="82" y="215" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Grinding</text>
+        <text x="82" y="230" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="10">(TSD)</text>
+        <line x1="82" y1="240" x2="82" y2="275" stroke="#1a5276" stroke-width="2" marker-end="url(#ah9)"/>
+        <rect x="28" y="275" width="108" height="45" rx="8" fill="#1a5276"/>
+        <text x="82" y="295" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Stabilization</text>
+        <text x="82" y="310" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="10">(TSD)</text>
+        <!-- Right: SM branch -->
+        <polygon points="148,125 268,125 258,160 138,160" fill="#1f618d"/>
+        <text x="200" y="146" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Charging Trolley</text>
+        <line x1="200" y1="160" x2="200" y2="195" stroke="#1a5276" stroke-width="2" marker-end="url(#ah9)"/>
+        <rect x="148" y="195" width="108" height="45" rx="8" fill="#1a5276"/>
+        <text x="202" y="215" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Premix (HSD)</text>
+        <line x1="202" y1="240" x2="202" y2="275" stroke="#1a5276" stroke-width="2" marker-end="url(#ah9)"/>
+        <rect x="148" y="275" width="108" height="45" rx="8" fill="#1a5276"/>
+        <text x="202" y="295" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Grinding, Stab.</text>
+        <text x="202" y="310" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="10">(Sandmill)</text>
+        <!-- Both merge at decision -->
+        <line x1="202" y1="320" x2="202" y2="360" stroke="#1a5276" stroke-width="2" marker-end="url(#ah9)"/>
+        <polygon points="202,360 278,400 202,440 126,400" fill="#2471a3"/>
+        <text x="202" y="394" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">Is Slurry</text>
+        <text x="202" y="409" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">OK?</text>
+        <!-- TSD line to decision -->
+        <path d="M82,320 Q82,400 126,400" stroke="#27ae60" stroke-width="1.5" fill="none"/>
+        <line x1="126" y1="400" x2="126" y2="400" stroke="#27ae60" stroke-width="2" marker-end="url(#ah9y)"/>
+        <text x="96" y="365" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="10" font-weight="600">Yes</text>
+        <line x1="202" y1="440" x2="202" y2="490" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah9n)"/>
+        <text x="184" y="470" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="148" y="490" width="108" height="40" rx="8" fill="#922b21"/>
+        <text x="202" y="514" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Continue Grinding</text>
+        <!-- Yes from combined decision → right -->
+        <line x1="278" y1="400" x2="380" y2="400" stroke="#27ae60" stroke-width="2" marker-end="url(#ah9y)"/>
+        <text x="327" y="393" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <!-- QC all params (TSD bottom) -->
+        <polygon points="460,358 550,400 460,442 370,400" fill="#2471a3"/>
+        <text x="460" y="393" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">QC – All</text>
+        <text x="460" y="408" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">Params OK?</text>
+        <line x1="460" y1="442" x2="460" y2="490" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah9n)"/>
+        <text x="440" y="470" text-anchor="middle" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="400" y="490" width="120" height="40" rx="8" fill="#922b21"/>
+        <text x="460" y="514" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="11">Continue Grinding</text>
+        <!-- Yes → Transfer to LM -->
+        <line x1="550" y1="400" x2="640" y2="400" stroke="#27ae60" stroke-width="2" marker-end="url(#ah9y)"/>
+        <text x="593" y="393" text-anchor="middle" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="640" y="375" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="705" y="395" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Transfer to LM</text>
+        <text x="705" y="412" text-anchor="middle" fill="#a9cce3" font-family="Inter,sans-serif" font-size="11">(Thinning)</text>
+        <line x1="770" y1="400" x2="840" y2="400" stroke="#1a5276" stroke-width="2" marker-end="url(#ah9)"/>
+        <!-- QC final params -->
+        <polygon points="910,358 995,400 910,442 825,400" fill="#2471a3"/>
+        <text x="910" y="393" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">QC – All</text>
+        <text x="910" y="408" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="10.5">Params OK?</text>
+        <line x1="910" y1="358" x2="910" y2="290" stroke="#e74c3c" stroke-width="2" marker-end="url(#ah9n)"/>
+        <text x="923" y="328" text-anchor="start" fill="#e74c3c" font-family="Inter,sans-serif" font-size="11" font-weight="600">No</text>
+        <rect x="845" y="235" width="130" height="50" rx="8" fill="#922b21"/>
+        <text x="910" y="255" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="12">Batch Adjustment</text>
+        <text x="910" y="272" text-anchor="middle" fill="#f1948a" font-family="Inter,sans-serif" font-size="11">(LangMixture)</text>
+        <path d="M845,260 Q815,260 815,400 L825,400" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+        <line x1="995" y1="400" x2="995" y2="500" stroke="#27ae60" stroke-width="2" marker-end="url(#ah9y)"/>
+        <text x="1007" y="455" text-anchor="start" fill="#27ae60" font-family="Inter,sans-serif" font-size="11" font-weight="600">Yes</text>
+        <rect x="935" y="500" width="130" height="50" rx="8" fill="#1a5276"/>
+        <text x="1000" y="530" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="13">Start Packaging</text>
+        <line x1="1000" y1="550" x2="1000" y2="600" stroke="#1a5276" stroke-width="2" marker-end="url(#ah9)"/>
+        <rect x="940" y="600" width="120" height="44" rx="22" fill="#0e2f47"/>
+        <text x="1000" y="627" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="14" font-weight="600">End</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-shape-terminal"></div>Start / End</div>
+      <div class="legend-item"><div class="legend-shape-rect"></div>Process Step</div>
+      <div class="legend-item"><div class="legend-shape-diamond"></div>Decision / QC</div>
+      <div class="legend-item"><div class="legend-line-yes"></div>Yes</div>
+      <div class="legend-item"><div class="legend-line-no"></div>No</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:24px;font-size:12px;color:#8e9aac;border-top:1px solid #d5dde6;background:#fff;margin-top:8px;">
+  Shalimar Paints Ltd., Nashik &nbsp;·&nbsp; Manufacturing Process Flow Documentation &nbsp;·&nbsp; Developed by <strong style="color:#1a5276;">Prince Saroha</strong> (Ops. Intern)
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
